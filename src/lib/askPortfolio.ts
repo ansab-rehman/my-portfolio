@@ -1,4 +1,4 @@
-import knowledge from "../data/portfolio-knowledge.json";
+import knowledge from "../data/portfolio-knowledge.json" with { type: "json" };
 
 export type KnowledgeSource =
   | "profile"
