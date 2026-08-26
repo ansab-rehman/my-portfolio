@@ -39,7 +39,7 @@ async function generateWithGroq(
   system: string,
   user: string,
   apiKey: string,
-): Promise<string | null> {
+): Promise<{ text: string | null; error: string | null }> {
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -47,7 +47,8 @@ async function generateWithGroq(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "llama-3.1-8b-instant",
+      // llama-3.1-8b-instant was decommissioned 2026-08-16; see console.groq.com/docs/deprecations
+      model: "openai/gpt-oss-20b",
       temperature: 0.25,
       max_tokens: 220,
       messages: [
@@ -57,12 +58,24 @@ async function generateWithGroq(
     }),
   });
 
-  if (!res.ok) return null;
-  const data = (await res.json()) as {
+  const raw = await res.text();
+  if (!res.ok) {
+    try {
+      const err = JSON.parse(raw) as { error?: { message?: string } };
+      return {
+        text: null,
+        error: err.error?.message ?? `Groq HTTP ${res.status}`,
+      };
+    } catch {
+      return { text: null, error: `Groq HTTP ${res.status}` };
+    }
+  }
+
+  const data = JSON.parse(raw) as {
     choices?: { message?: { content?: string } }[];
   };
   const text = data.choices?.[0]?.message?.content?.trim();
-  return text || null;
+  return { text: text || null, error: text ? null : "Empty Groq response" };
 }
 
 async function generateWithGemini(
@@ -137,8 +150,11 @@ export default async function handler(request: Request): Promise<Response> {
   const geminiKey = process.env.GEMINI_API_KEY;
 
   let answer: string | null = null;
+  let providerError: string | null = null;
   if (groqKey) {
-    answer = await generateWithGroq(system, user, groqKey);
+    const groq = await generateWithGroq(system, user, groqKey);
+    answer = groq.text;
+    providerError = groq.error;
   }
   if (!answer && geminiKey) {
     answer = await generateWithGemini(system, user, geminiKey);
@@ -149,6 +165,8 @@ export default async function handler(request: Request): Promise<Response> {
     return json(
       {
         error: "LLM unavailable",
+        providerError:
+          process.env.NODE_ENV === "development" ? providerError : undefined,
         empty: false,
         mode: "local",
         matches: serializeMatches(retrieved.matches),
