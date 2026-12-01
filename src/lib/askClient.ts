@@ -3,6 +3,7 @@ import {
   sourceHref,
   sourceLabel,
   type AskResult,
+  type HistoryTurn,
   type KnowledgeSource,
 } from "./askPortfolio";
 
@@ -21,17 +22,36 @@ type ApiAskResponse = {
   error?: string;
 };
 
+const MAX_HISTORY = 6;
+const MAX_HISTORY_TEXT = 600;
+const CLIENT_TIMEOUT_MS = 20000;
+
 /**
  * Prefer the Vercel /api/ask LLM route; fall back to local retrieval compose.
  */
-export async function askPortfolioSmart(query: string): Promise<AskResult> {
+export async function askPortfolioSmart(
+  query: string,
+  priorMessages: HistoryTurn[] = [],
+): Promise<AskResult> {
   const local = askPortfolio(query);
+
+  const history = priorMessages
+    .filter((m) => typeof m.text === "string" && m.text.trim().length > 0)
+    .slice(-MAX_HISTORY)
+    .map((m) => ({
+      role: m.role,
+      text: m.text.trim().slice(0, MAX_HISTORY_TEXT),
+    }));
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
 
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, history }),
+      signal: controller.signal,
     });
 
     if (!res.ok) {
@@ -61,6 +81,8 @@ export async function askPortfolioSmart(query: string): Promise<AskResult> {
     };
   } catch {
     return local;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

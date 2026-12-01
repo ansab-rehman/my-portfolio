@@ -121,7 +121,7 @@ function AssistantExtras({
         <p className="ask-chat__mode">
           {result.mode === "llm"
             ? "Drafted with LLM over retrieved passages"
-            : "Local retrieval (LLM unavailable)"}
+            : "Offline answer from the knowledge base"}
         </p>
       ) : null}
 
@@ -368,13 +368,17 @@ export function AskFab() {
       text: trimmed,
     };
 
+    const priorTurns = messages
+      .filter((m) => m.text.trim().length > 0)
+      .map((m) => ({ role: m.role, text: m.text }));
+
     setDraft("");
     setMessages((prev) => [...prev, userMessage]);
     setLoading(true);
     streamCancelRef.current = { cancelled: false };
 
     try {
-      const next = await askPortfolioSmart(trimmed);
+      const next = await askPortfolioSmart(trimmed, priorTurns);
       const assistantId = newId();
       setMessages((prev) => [
         ...prev,
