@@ -369,7 +369,46 @@ function composeAnswer(matches: AskMatch[]): string {
   return `${lead}${bridge}`;
 }
 
+const ASK_HINT =
+  "Ask me about my work, the products I have built, or whether I can build something for you, like a Django, Python, or AI app.";
+
+/** Whole-message small talk (greetings, thanks, goodbyes). A real question after "hi" still goes to retrieval. */
+const SMALL_TALK: { pattern: RegExp; answer: string }[] = [
+  {
+    pattern:
+      /^(hi+|hello+|hey+|hiya|yo|howdy|greetings|a?s+ala+m( ?[uo]? ?(alaikum|alaykum|alykum))?|aoa|good (morning|afternoon|evening|day))( (there|ansab|everyone|all))?$/,
+    answer: `Hi, I am Ansab. Thanks for stopping by. ${ASK_HINT}`,
+  },
+  {
+    pattern: /^((hi|hello|hey) )?(how are you( doing)?|how is it going|hows it going|whats up|sup)( (today|ansab))?$/,
+    answer: `Doing well, thanks for asking. ${ASK_HINT}`,
+  },
+  {
+    pattern: /^(thanks?( you)?( so much| a lot)?|thx|ty|great|cool|nice|ok(ay)?|got it|awesome)( (ansab|man))?$/,
+    answer: "You are welcome. Is there anything else you would like to know about my work?",
+  },
+  {
+    pattern: /^(bye|goodbye|see (you|ya)|take care|cya)( (ansab|then))?$/,
+    answer: `Thanks for visiting. If you want to build something together, email me at ${CONTACT_EMAIL}.`,
+  },
+];
+
+export function smallTalkAnswer(raw: string): string | null {
+  const text = raw
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return null;
+  return SMALL_TALK.find((entry) => entry.pattern.test(text))?.answer ?? null;
+}
+
 export function retrievePortfolio(query: string): RetrieveResult {
+  const smallTalk = smallTalkAnswer(query);
+  if (smallTalk) {
+    return { empty: true, matches: [], emptyAnswer: smallTalk };
+  }
+
   const tokens = normalizeQuery(query);
   if (tokens.length === 0) {
     return {
