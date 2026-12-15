@@ -28,6 +28,74 @@ import cheetayShopWin from "./assets/work/cheetay/shop-win.png";
 
 export const profile = profileData;
 
+export type DayVisual = "standup" | "plan" | "code" | "ai" | "review" | "deploy";
+
+export type DayBeat = {
+  id: string;
+  time: string;
+  /** Minutes since midnight, drives the clock. */
+  minutes: number;
+  title: string;
+  body: string;
+  visual: DayVisual;
+  tech?: string[];
+};
+
+export const dayInLife: DayBeat[] = [
+  {
+    id: "standup",
+    time: "09:30",
+    minutes: 9 * 60 + 30,
+    title: "Standup",
+    body: "Quick sync. What shipped, what is blocked, what is next. I pick up the ticket that moves the product most and move it to In progress.",
+    visual: "standup",
+  },
+  {
+    id: "plan",
+    time: "10:00",
+    minutes: 10 * 60,
+    title: "Deep work: planning",
+    body: "Phone away. I sketch the FastAPI endpoints, the data model and the failure cases before writing code. A short design note saves a long review.",
+    visual: "plan",
+    tech: ["FastAPI", "Django"],
+  },
+  {
+    id: "build",
+    time: "12:30",
+    minutes: 12 * 60 + 30,
+    title: "Building",
+    body: "Small commits, tests alongside. Python on the backend, React on the front, wired through typed contracts.",
+    visual: "code",
+    tech: ["Python", "React"],
+  },
+  {
+    id: "ai",
+    time: "14:00",
+    minutes: 14 * 60,
+    title: "AI pipeline",
+    body: "Debugging a LangGraph agent or a RAG pipeline. I trace a bad answer back to retrieval, fix the chunking, then re-run the eval set.",
+    visual: "ai",
+    tech: ["LangGraph", "RAG", "LangChain"],
+  },
+  {
+    id: "review",
+    time: "16:00",
+    minutes: 16 * 60,
+    title: "PR review",
+    body: "I review teammates' pull requests with specific, kind comments, then address the ones on mine.",
+    visual: "review",
+  },
+  {
+    id: "deploy",
+    time: "17:30",
+    minutes: 17 * 60 + 30,
+    title: "Deploy",
+    body: "Merge, let CI run the checks, watch the rollout and the logs. If something looks off, I roll back first and investigate after.",
+    visual: "deploy",
+    tech: ["CI/CD"],
+  },
+];
+
 export type ArchitectureNode = {
   id: string;
   label: string;
