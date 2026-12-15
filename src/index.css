@@ -4475,3 +4475,274 @@ button.opening__nav-link {
   will-change: transform;
 }
 
+/* Beats */
+.day__beats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.day__beat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70vh;
+  opacity: 0.4;
+  transform: translateX(16px);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.day__beat.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.day__beat > *:not(.day__ghost) {
+  position: relative;
+  z-index: 1;
+}
+
+.day__ghost {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 0;
+  margin-top: -0.55em;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 16vw, 12rem);
+  line-height: 1;
+  color: var(--text);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, calc(var(--off, 0) * -4rem), 0);
+  will-change: transform;
+}
+
+.day__beat-time {
+  position: relative;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.day__beat-time::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.15s;
+}
+
+.day__beat.is-active .day__beat-time::after {
+  transform: scaleX(1);
+}
+
+.day__beat-title {
+  margin: var(--space-xs) 0;
+}
+
+.day__beat-body {
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+
+@media (max-width: 767px) {
+  .day__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .day__stage {
+    top: 0;
+    z-index: 2;
+  }
+
+  .day__panel,
+  .day__stats {
+    display: none;
+  }
+
+  .day__stage-inner {
+    gap: 0;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .day__sun {
+    --arc: 1.5rem;
+    --base: 2.4rem;
+    --sun: 1.6rem;
+    z-index: 0;
+  }
+
+  .day__sun::before {
+    inset: -0.9rem;
+  }
+
+  .day__cloud-blob {
+    transform: scale(0.6);
+    transform-origin: left center;
+  }
+
+  .day__moon {
+    top: 0.5rem;
+    left: 0.75rem;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .day__stage-inner::before {
+    display: none;
+  }
+
+  .day__toast,
+  .day__chips,
+  .day__dots,
+  .day__reactions,
+  .day__glare {
+    display: none;
+  }
+
+  .day__beats-wrap {
+    padding-left: 0;
+  }
+
+  .day__top {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .day__dial {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .day__time {
+    font-size: 1.1rem;
+  }
+
+  .day__coffee {
+    transform: scale(0.8);
+    transform-origin: right center;
+  }
+
+  .day__beat {
+    min-height: 45vh;
+  }
+
+  .day__ghost {
+    font-size: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day__stage {
+    position: static;
+  }
+
+  .day__beat {
+    min-height: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    padding-block: var(--space-md);
+  }
+
+  .day__beat-time::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .day__ghost,
+  .day__sun {
+    transform: none;
+  }
+
+  .day__sun {
+    left: 50%;
+    top: 1.5rem;
+  }
+
+  .day__sun::before,
+  .day__stage-inner::before,
+  .day__star,
+  .day__cloud,
+  .day__chip-in,
+  .day__toast,
+  .day__bolt {
+    animation: none;
+  }
+
+  .day__cloud {
+    transform: translate3d(calc(var(--k) * 20cqw), 0, 0);
+  }
+
+  .day__cloud-shift,
+  .day__chip,
+  .day__moon {
+    transform: none;
+  }
+
+  .day__stage-inner {
+    transform: none;
+  }
+
+  .day__reactions,
+  .day__glare {
+    display: none;
+  }
+
+  .day__toast {
+    opacity: 1;
+  }
+
+  .day__enter,
+  .day__pulse.is-pulsing,
+  .day__steam,
+  .dv__cursor,
+  .dv__bubble.is-on,
+  .dv__badge.is-on,
+  .dv__done.is-on,
+  .dv__checks li.is-on {
+    animation: none;
+  }
+
+  .dv__bubble,
+  .dv__badge,
+  .dv__done {
+    opacity: 1;
+  }
+
+  .dv__checks li {
+    opacity: 1;
+  }
+
+  .dv__tick::before {
+    display: none;
+  }
+
+  .dv__tick::after {
+    opacity: 1;
+    animation: none;
+  }
+
+  .dv__cursor,
+  .dv__confetti {
+    display: none;
+  }
+
+  .day__hand {
+    transition: none;
+  }
+
+  .day__rail,
+  .dv__card--move,
+  .dv__card--move.is-moved {
+    transform: none;
+    transition: none;
+  }
+}
