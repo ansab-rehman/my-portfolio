@@ -5,7 +5,8 @@ export type KnowledgeSource =
   | "work"
   | "tenure"
   | "craft"
-  | "architecture";
+  | "architecture"
+  | "day";
 
 export type KnowledgeChunk = {
   id: string;
@@ -197,6 +198,7 @@ const SOURCE_HREF: Record<KnowledgeSource, string> = {
   tenure: "#tenure",
   craft: "#craft",
   architecture: "#work",
+  day: "#day",
 };
 
 const SOURCE_LABEL: Record<KnowledgeSource, string> = {
@@ -205,6 +207,7 @@ const SOURCE_LABEL: Record<KnowledgeSource, string> = {
   tenure: "Work experience",
   craft: "Skills",
   architecture: "Architecture",
+  day: "A day in my life",
 };
 
 const SCORE_THRESHOLD = 2.4;

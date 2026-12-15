@@ -767,5 +767,40 @@
       "ansab"
     ],
     "source": "craft"
+  },
+  {
+    "id": "day-in-life",
+    "title": "A typical day",
+    "text": "A typical day: 9:30 standup and unblocking the team; 10:00 deep work planning the feature and API contract; 12:30 building with Python, FastAPI and React; 14:00 working on an AI pipeline, such as debugging a LangGraph or RAG evaluation; 16:00 pull request review; 17:30 CI/CD checks and deploy; then a short note for tomorrow before logging off.",
+    "tags": [
+      "day",
+      "typical",
+      "daily",
+      "routine",
+      "schedule",
+      "workflow",
+      "process",
+      "standup",
+      "review",
+      "pull",
+      "request",
+      "deploy",
+      "deployment",
+      "ci",
+      "cd",
+      "debug",
+      "eval",
+      "evaluation",
+      "work",
+      "how",
+      "like",
+      "morning",
+      "afternoon",
+      "fastapi",
+      "langgraph",
+      "rag",
+      "react"
+    ],
+    "source": "day"
   }
 ]
