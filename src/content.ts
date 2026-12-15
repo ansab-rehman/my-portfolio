@@ -1,3 +1,4 @@
+import profileData from "./data/profile.json";
 import laamDashboard from "./assets/work/laam-dashboard/dashboard.webp";
 import laamFiltered from "./assets/work/laam-dashboard/filtered.webp";
 import laamInsights from "./assets/work/laam-dashboard/product-insights.webp";
@@ -25,24 +26,7 @@ import cheetayRewards from "./assets/work/cheetay/rewards.png";
 import cheetayMissions from "./assets/work/cheetay/missions.png";
 import cheetayShopWin from "./assets/work/cheetay/shop-win.png";
 
-export const profile = {
-  name: "Ansab Rehman",
-  role: "Full Stack Engineer · AI-powered products",
-  summary:
-    "I'm a Full Stack Engineer with 5+ years of experience building scalable web applications and AI-powered solutions. I specialize in Python, Django, FastAPI, React, and Angular, with hands-on experience in RAG, LangChain, LangGraph, LLM integrations, OCR, NLP, and AI agent workflows. From enterprise platforms and payment integrations to distributed systems and AI-powered applications, I enjoy solving complex engineering problems and building products that are reliable, scalable, and genuinely useful.",
-  email: "ansabrehman@hotmail.com",
-  /** Swap for a Calendly (or similar) URL when you have one. */
-  bookCall:
-    "mailto:ansabrehman@hotmail.com?subject=Book%20a%20call&body=Hi%20Ansab%2C%0A%0AI%27d%20like%20to%20book%20a%20call.%0A",
-  linkedin: "https://linkedin.com/in/ansabrehman/",
-  github: "https://github.com/ansab-rehman",
-  location: "Lahore, Pakistan",
-  education: {
-    degree: "Bachelor of Computer Science",
-    school: "FAST NUCES, Lahore",
-    years: "2018 to 2022",
-  },
-} as const;
+export const profile = profileData;
 
 export type ArchitectureNode = {
   id: string;

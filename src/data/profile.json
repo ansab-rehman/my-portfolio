@@ -1,0 +1,18 @@
+{
+  "name": "Ansab Rehman",
+  "role": "Full Stack Engineer · AI-powered products",
+  "summary": "I'm a Full Stack Engineer with 5+ years of experience building scalable web applications and AI-powered solutions. I specialize in Python, Django, FastAPI, React, and Angular, with hands-on experience in RAG, LangChain, LangGraph, LLM integrations, OCR, NLP, and AI agent workflows. From enterprise platforms and payment integrations to distributed systems and AI-powered applications, I enjoy solving complex engineering problems and building products that are reliable, scalable, and genuinely useful.",
+  "email": "ansabrehman@hotmail.com",
+  "bookCall": "mailto:ansabrehman@hotmail.com?subject=Book%20a%20call&body=Hi%20Ansab%2C%0A%0AI%27d%20like%20to%20book%20a%20call.%0A",
+  "linkedin": "https://linkedin.com/in/ansabrehman/",
+  "github": "https://github.com/ansab-rehman",
+  "location": "Lahore, Pakistan",
+  "site": "https://ansabrehman.com",
+  "cv": "https://ansabrehman.com/Ansab-Rehman-CV.pdf",
+  "stack": ["Python", "FastAPI", "Django", "LangGraph", "RAG", "React"],
+  "education": {
+    "degree": "Bachelor of Computer Science",
+    "school": "FAST NUCES, Lahore",
+    "years": "2018 to 2022"
+  }
+}
