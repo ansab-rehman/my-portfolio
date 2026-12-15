@@ -1,0 +1,56 @@
+import { useEffect, useRef, useState } from "react";
+
+/**
+ * Tracks which beat is active and the 0-1 scroll progress through a section.
+ * Beats are children matched by `[data-beat]` inside the ref'd element.
+ */
+export function useScrollProgress<T extends HTMLElement>(count: number) {
+  const ref = useRef<T | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const beats = Array.from(el.querySelectorAll<HTMLElement>("[data-beat]"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const i = beats.indexOf(e.target as HTMLElement);
+            if (i >= 0) setActiveIndex(i);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    beats.forEach((b) => observer.observe(b));
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.5;
+      const p = total > 0 ? (window.innerHeight * 0.5 - r.top) / total : 0;
+      setProgress(Math.min(1, Math.max(0, p)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    if (!reduce) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      update();
+    }
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [count]);
+
+  return { ref, activeIndex, progress };
+}
