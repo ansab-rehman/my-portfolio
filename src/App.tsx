@@ -2,6 +2,7 @@ import { Opening } from "./components/Opening";
 import { SelectedWork } from "./components/SelectedWork";
 import { Tenure } from "./components/Tenure";
 import { Craft } from "./components/Craft";
+import { DayInLife } from "./components/DayInLife";
 import { Testimonials } from "./components/Testimonials";
 import { AskPortfolio } from "./components/AskPortfolio";
 import { AskFab } from "./components/AskFab";
@@ -16,6 +17,7 @@ export default function App() {
         <SelectedWork />
         <Tenure />
         <Craft />
+        <DayInLife />
         <Testimonials />
         <AskPortfolio />
       </main>
