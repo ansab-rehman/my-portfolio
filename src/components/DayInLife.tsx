@@ -14,11 +14,13 @@ import { useTilt } from "./day-visuals/useTilt";
 
 export function DayInLife() {
   const { ref: revealRef, visible } = useReveal<HTMLElement>();
-  const { ref, activeIndex, progress } = useScrollProgress<HTMLDivElement>(dayInLife.length);
+  const { ref, activeIndex, progress, beatPos } = useScrollProgress<HTMLDivElement>(dayInLife.length);
 
-  const first = dayInLife[0].minutes;
-  const last = dayInLife[dayInLife.length - 1].minutes;
-  const minutes = first + (last - first) * progress;
+  const from = Math.min(dayInLife.length - 1, Math.floor(beatPos));
+  const to = Math.min(dayInLife.length - 1, from + 1);
+  const frac = Math.min(1, Math.max(0, beatPos - from));
+  const minutes =
+    dayInLife[from].minutes + (dayInLife[to].minutes - dayInLife[from].minutes) * frac;
   const active = dayInLife[activeIndex];
   const n = dayInLife.length;
   const stageRef = useRef<HTMLDivElement>(null);
