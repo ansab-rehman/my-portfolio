@@ -14,7 +14,9 @@ import { useTilt } from "./day-visuals/useTilt";
 
 export function DayInLife() {
   const { ref: revealRef, visible } = useReveal<HTMLElement>();
-  const { ref, activeIndex, progress, beatPos } = useScrollProgress<HTMLDivElement>(dayInLife.length);
+  const { ref, activeIndex, progress, beatPos } = useScrollProgress<HTMLDivElement>(
+    dayInLife.length
+  );
 
   // Clock follows the beat at the viewport centre: it shows that beat's exact
   // time while it is near the middle, then glides to the next beat's time.
