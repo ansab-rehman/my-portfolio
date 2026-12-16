@@ -18,7 +18,7 @@ export function DayInLife() {
 
   const from = Math.min(dayInLife.length - 1, Math.floor(beatPos));
   const to = Math.min(dayInLife.length - 1, from + 1);
-  const frac = Math.min(1, Math.max(0, beatPos - from));
+  const frac = Math.min(1, Math.max(0, (beatPos - from - 0.25) / 0.5));
   const minutes =
     dayInLife[from].minutes + (dayInLife[to].minutes - dayInLife[from].minutes) * frac;
   const active = dayInLife[activeIndex];
