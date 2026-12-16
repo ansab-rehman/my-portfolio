@@ -8,8 +8,9 @@ export function ClockFace({ minutes, pulse = 0 }: { minutes: number; pulse?: num
   // Unbounded angles so the hands never spin backwards when passing 12.
   const h = minutes * 0.5;
   const m = minutes * 6;
-  const hh = String(Math.floor(minutes / 60)).padStart(2, "0");
-  const mm = String(Math.round(minutes % 60)).padStart(2, "0");
+  const whole = Math.round(minutes);
+  const hh = String(Math.floor(whole / 60)).padStart(2, "0");
+  const mm = String(whole % 60).padStart(2, "0");
   return (
     <div className="day__clock" aria-hidden="true">
       <div className="day__dial">
