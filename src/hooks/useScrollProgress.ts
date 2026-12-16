@@ -8,6 +8,7 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
   const ref = useRef<T | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  // Fractional beat index under the viewport centre (0 = first beat centred).
   const [beatPos, setBeatPos] = useState(0);
 
   useEffect(() => {
