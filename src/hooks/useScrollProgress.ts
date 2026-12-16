@@ -8,6 +8,7 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
   const ref = useRef<T | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [beatPos, setBeatPos] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -35,6 +36,17 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
       const total = r.height - window.innerHeight * 0.5;
       const p = total > 0 ? (window.innerHeight * 0.5 - r.top) / total : 0;
       setProgress(Math.min(1, Math.max(0, p)));
+
+      const mid = window.innerHeight * 0.5;
+      const centres = beats.map((b) => {
+        const br = b.getBoundingClientRect();
+        return br.top + br.height / 2;
+      });
+      let pos = 0;
+      if (centres.length > 1) {
+        if (mid >= centres[centres.length - 1]) pos = centres.length - 1;
+      }
+      setBeatPos(pos);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -52,5 +64,5 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
     };
   }, [count]);
 
-  return { ref, activeIndex, progress };
+  return { ref, activeIndex, progress, beatPos };
 }
