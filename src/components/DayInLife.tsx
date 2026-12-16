@@ -16,6 +16,8 @@ export function DayInLife() {
   const { ref: revealRef, visible } = useReveal<HTMLElement>();
   const { ref, activeIndex, progress, beatPos } = useScrollProgress<HTMLDivElement>(dayInLife.length);
 
+  // Clock follows the beat at the viewport centre: it shows that beat's exact
+  // time while it is near the middle, then glides to the next beat's time.
   const from = Math.min(dayInLife.length - 1, Math.floor(beatPos));
   const to = Math.min(dayInLife.length - 1, from + 1);
   const frac = Math.min(1, Math.max(0, (beatPos - from - 0.25) / 0.5));
