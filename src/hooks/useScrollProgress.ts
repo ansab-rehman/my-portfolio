@@ -45,6 +45,14 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
       let pos = 0;
       if (centres.length > 1) {
         if (mid >= centres[centres.length - 1]) pos = centres.length - 1;
+        else if (mid > centres[0]) {
+          for (let i = 0; i < centres.length - 1; i += 1) {
+            if (mid <= centres[i + 1]) {
+              pos = i + (mid - centres[i]) / (centres[i + 1] - centres[i]);
+              break;
+            }
+          }
+        }
       }
       setBeatPos(pos);
     };
