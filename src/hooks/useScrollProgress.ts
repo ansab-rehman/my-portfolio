@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Tracks which beat is active and the 0-1 scroll progress through a section.
+ * Tracks which beat is active, the 0-1 scroll progress through a section, and
+ * the fractional beat position at the viewport centre (`beatPos`).
  * Beats are children matched by `[data-beat]` inside the ref'd element.
  */
 export function useScrollProgress<T extends HTMLElement>(count: number) {
