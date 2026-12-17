@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "../content";
-import portrait from "../assets/portrait.png";
+import portrait from "../assets/portrait.jpg";
 import { useTheme } from "../hooks/useTheme";
 import { emphasizeTech } from "../lib/emphasizeTech";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
@@ -195,8 +195,8 @@ export function Opening() {
           <img
             src={portrait}
             alt="Portrait of Ansab Rehman"
-            width={1024}
-            height={1024}
+            width={720}
+            height={720}
             loading="eager"
           />
         </figure>
