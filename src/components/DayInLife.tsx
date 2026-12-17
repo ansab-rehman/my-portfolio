@@ -14,7 +14,7 @@ import { useTilt } from "./day-visuals/useTilt";
 
 export function DayInLife() {
   const { ref: revealRef, visible } = useReveal<HTMLElement>();
-  const { ref, activeIndex, progress, beatPos } = useScrollProgress<HTMLDivElement>(
+  const { ref, activeIndex, progress, beatPos, near } = useScrollProgress<HTMLDivElement>(
     dayInLife.length
   );
 
@@ -50,7 +50,7 @@ export function DayInLife() {
 
   return (
     <section
-      className={`section day reveal ${visible ? "is-visible" : ""}`}
+      className={`section day reveal ${visible ? "is-visible" : ""}${near ? "" : " day--idle"}`}
       id="day"
       aria-labelledby="day-heading"
       ref={revealRef}
