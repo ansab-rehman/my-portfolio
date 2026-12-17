@@ -198,6 +198,8 @@ export function Opening() {
             width={720}
             height={720}
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </figure>
       </div>
