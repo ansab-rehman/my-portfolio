@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from "react";
+import { useMemo, useRef, type CSSProperties } from "react";
 import { dayInLife } from "../content";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollProgress } from "../hooks/useScrollProgress";
@@ -28,6 +28,7 @@ export function DayInLife() {
     dayInLife[from].minutes + (dayInLife[to].minutes - dayInLife[from].minutes) * eased;
   const active = dayInLife[activeIndex];
   const n = dayInLife.length;
+  const bodies = useMemo(() => dayInLife.map((b) => emphasizeTech(b.body)), []);
   const stageRef = useRef<HTMLDivElement>(null);
   const beatsRef = useRef<HTMLOListElement>(null);
   useTilt(stageRef);
@@ -116,7 +117,7 @@ export function DayInLife() {
               </span>
               <time className="day__beat-time">{beat.time}</time>
               <h3 className="day__beat-title">{beat.title}</h3>
-              <p className="day__beat-body">{emphasizeTech(beat.body)}</p>
+              <p className="day__beat-body">{bodies[i]}</p>
             </li>
           ))}
         </ol>
