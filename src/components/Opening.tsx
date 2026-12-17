@@ -87,16 +87,28 @@ export function Opening() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    const onMove = (e: PointerEvent) => {
+    let raf = 0;
+    let cx = 0;
+    let cy = 0;
+    const apply = () => {
+      raf = 0;
       const rect = el.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      const x = ((cx - rect.left) / rect.width) * 100;
+      const y = ((cy - rect.top) / rect.height) * 100;
       el.style.setProperty("--spot-x", `${x}%`);
       el.style.setProperty("--spot-y", `${y}%`);
     };
+    const onMove = (e: PointerEvent) => {
+      cx = e.clientX;
+      cy = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
 
     el.addEventListener("pointermove", onMove);
-    return () => el.removeEventListener("pointermove", onMove);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const [first, ...rest] = profile.name.split(" ");
