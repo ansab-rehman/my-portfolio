@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 
 const CHIPS: { t: string; x: number; y: number; s: number }[] = [
   { t: "Python", x: 62, y: 6, s: 0.6 },
@@ -11,7 +11,7 @@ const CHIPS: { t: string; x: number; y: number; s: number }[] = [
 ];
 
 /** Faint mono chips that drift upward with progress, behind the beats. */
-export function TechChips() {
+export const TechChips = memo(function TechChips() {
   return (
     <div className="day__chips" aria-hidden="true">
       {CHIPS.map((c) => (
@@ -27,4 +27,4 @@ export function TechChips() {
       ))}
     </div>
   );
-}
+});

@@ -1,9 +1,10 @@
+import { memo } from "react";
 const STARS = [
   [8, 14], [22, 8], [35, 24], [48, 10], [58, 30], [66, 14], [74, 6], [82, 26], [90, 12], [15, 34], [42, 38], [95, 36],
 ];
 
 /** Decorative sky: gradient, clouds, sun, dusk stars + moon. Colours are driven by --t1/--t2/--p on the stage. */
-export function Sky() {
+export const Sky = memo(function Sky() {
   return (
     <div className="day__sky" aria-hidden="true">
       <span className="day__sky-bg" />
@@ -28,4 +29,4 @@ export function Sky() {
       <span className="day__sun" />
     </div>
   );
-}
+});
