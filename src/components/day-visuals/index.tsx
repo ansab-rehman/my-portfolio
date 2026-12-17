@@ -1,3 +1,4 @@
+import { memo } from "react";
 import type { DayVisual } from "../../content";
 import { Confetti } from "./Confetti";
 import { useCountUp, useTypewriter } from "./hooks";
@@ -147,7 +148,7 @@ export function DeployVisual({ active }: { active: boolean }) {
   );
 }
 
-export function Visual({ kind, active }: { kind: DayVisual; active: boolean }) {
+export const Visual = memo(function Visual({ kind, active }: { kind: DayVisual; active: boolean }) {
   switch (kind) {
     case "standup":
       return <StandupVisual active={active} />;
@@ -162,4 +163,4 @@ export function Visual({ kind, active }: { kind: DayVisual; active: boolean }) {
     case "deploy":
       return <DeployVisual active={active} />;
   }
-}
+});

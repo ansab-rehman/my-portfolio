@@ -1,9 +1,9 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 
 const EMOJI = ["👍", "🎉", "🚀", "🔥", "✨"];
 
 /** Emoji that float up and fade. Remount (via key) to replay; positions are random once per mount. */
-export function Reactions({ baseDelay = 0, count = 7 }: { baseDelay?: number; count?: number }) {
+export const Reactions = memo(function Reactions({ baseDelay = 0, count = 7 }: { baseDelay?: number; count?: number }) {
   const items = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
@@ -27,4 +27,4 @@ export function Reactions({ baseDelay = 0, count = 7 }: { baseDelay?: number; co
       ))}
     </div>
   );
-}
+});
