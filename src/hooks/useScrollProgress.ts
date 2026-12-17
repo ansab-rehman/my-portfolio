@@ -11,6 +11,8 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
   const [progress, setProgress] = useState(0);
   // Fractional beat index under the viewport centre (0 = first beat centred).
   const [beatPos, setBeatPos] = useState(0);
+  // True while the section is within ~one viewport of the screen.
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -61,18 +63,50 @@ export function useScrollProgress<T extends HTMLElement>(count: number) {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    if (!reduce) {
+    let listening = false;
+    const attach = () => {
+      if (listening) return;
+      listening = true;
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
+    };
+    const detach = () => {
+      if (!listening) return;
+      listening = false;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+    let nearObserver: IntersectionObserver | null = null;
+    if (!reduce) {
       update();
+      nearObserver = new IntersectionObserver(
+        (entries) => {
+          const last = entries[entries.length - 1];
+          if (!last) return;
+          setNear(last.isIntersecting);
+          if (last.isIntersecting) {
+            attach();
+            if (!raf) raf = requestAnimationFrame(update);
+          } else {
+            detach();
+            if (raf) {
+              cancelAnimationFrame(raf);
+              raf = 0;
+            }
+            update();
+          }
+        },
+        { rootMargin: "100% 0px 100% 0px", threshold: 0 }
+      );
+      nearObserver.observe(el);
     }
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      nearObserver?.disconnect();
+      detach();
       if (raf) cancelAnimationFrame(raf);
     };
   }, [count]);
 
-  return { ref, activeIndex, progress, beatPos };
+  return { ref, activeIndex, progress, beatPos, near };
 }
