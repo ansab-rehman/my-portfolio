@@ -3388,6 +3388,12 @@ button.opening__nav-link {
 }
 
 /* Section ambient glow: hue follows --t2 (set on the section). */
+.day--idle *,
+.day--idle *::before,
+.day--idle *::after {
+  animation-play-state: paused !important;
+}
+
 .day::before {
   content: "";
   position: absolute;
