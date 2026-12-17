@@ -149,7 +149,7 @@ export function CaseGallery({ shots }: { shots: CaseScreenshot[] }) {
                 aria-label={`View ${shot.alt} fullscreen`}
                 onClick={() => setLightboxOpen(true)}
               >
-                <img src={shot.src} alt="" loading={i === 0 ? "eager" : "lazy"} />
+                <img src={shot.src} alt="" loading="lazy" decoding="async" />
               </button>
             </figure>
           ))}
